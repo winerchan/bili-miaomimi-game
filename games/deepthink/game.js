@@ -621,6 +621,7 @@ function streamAssistantMessage(targetAiMsg) {
     scrollToBottom();
 
     const textNode = document.querySelector(`[data-stream-target="${targetAiMsg.id}"]`);
+    const searchNode = document.querySelector(`[data-search-target="${targetAiMsg.id}"]`);
     const actionsNode = document.querySelector(`[data-actions-target="${targetAiMsg.id}"]`);
     if (!textNode) {
         renderMessages();
@@ -641,6 +642,9 @@ function streamAssistantMessage(targetAiMsg) {
             textNode.appendChild(caret);
         } else {
             stopStreaming();
+            if (searchNode) {
+                searchNode.hidden = false;
+            }
             if (actionsNode) {
                 actionsNode.hidden = false;
             }
@@ -895,12 +899,6 @@ function createAiMessageEl(convId, msg, isStreaming) {
     const row = document.createElement('div');
     row.className = 'msg-ai-row';
 
-    // 联网搜索来源区块（仅开启“智能搜索”时显示）
-    const sources = Array.isArray(msg.sources) ? msg.sources : [];
-    if (msg.webSearchUsed) {
-        row.appendChild(createSearchBlockEl(sources));
-    }
-
     // 深度思考折叠区块（仅开启“深度思考”时显示，时长与用户作答时长一致）
     if (msg.deepThinkUsed) {
         const thinkingBlock = document.createElement('div');
@@ -948,6 +946,15 @@ function createAiMessageEl(convId, msg, isStreaming) {
     contentEl.setAttribute('data-stream-target', msg.id);
     contentEl.textContent = isStreaming ? '' : msg.text;
     row.appendChild(contentEl);
+
+    // 联网搜索引用依据区块（置于回答文字下方，仅开启“智能搜索”时显示）
+    const sources = Array.isArray(msg.sources) ? msg.sources : [];
+    if (msg.webSearchUsed) {
+        const searchBlock = createSearchBlockEl(sources);
+        searchBlock.setAttribute('data-search-target', msg.id);
+        searchBlock.hidden = isStreaming;
+        row.appendChild(searchBlock);
+    }
 
     // 底部操作栏
     const actionsBar = document.createElement('div');
