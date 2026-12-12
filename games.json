@@ -179,6 +179,23 @@
       "players": "单人或多人",
       "featured": true,
       "hidden": false
+    },
+    {
+      "id": "deepthink",
+      "name": "DeepThink 免费 AI",
+      "description": "完全免费、无需登录、不限次数的 AI 助手！回答前只需要完成一个小任务~",
+      "category": "互动",
+      "path": "games/deepthink/index.html",
+      "tags": [
+        "AI",
+        "整蛊",
+        "趣味",
+        "互动"
+      ],
+      "difficulty": "简单",
+      "players": "单人",
+      "featured": true,
+      "hidden": false
     }
   ],
   "categories": [

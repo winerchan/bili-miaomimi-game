@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="DeepThink - 完全免费、无需登录、不限次数的纯本地趣味 AI 对话模拟器">
+    <title>DeepThink - 免费 AI 助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部免费福利横幅 -->
+    <div class="promo-banner" role="banner">
+        <span class="promo-text">🎉 完全免费 · 无需登录 · 不限次数 · 全部功能开放</span>
+    </div>
+
+    <div class="app-shell">
+        <!-- 移动端侧边栏遮罩 -->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- 侧边栏（桌面端可收起，移动端抽屉） -->
+        <aside id="sidebar" class="sidebar" aria-label="对话历史侧边栏">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <!-- 原创几何神经网络火花 SVG Logo -->
+                    <svg class="brand-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <rect x="2" y="2" width="28" height="28" rx="9" fill="#4D6BFE"/>
+                        <path d="M16 7.5L18.4 13.6L24.5 16L18.4 18.4L16 24.5L13.6 18.4L7.5 16L13.6 13.6L16 7.5Z" fill="#FFFFFF"/>
+                        <circle cx="23.5" cy="8.5" r="2" fill="#A5B4FC"/>
+                        <circle cx="8.5" cy="23.5" r="1.5" fill="#A5B4FC"/>
+                    </svg>
+                    <span class="brand-name">DeepThink</span>
+                </div>
+                <button id="sidebarCollapseBtn" class="icon-btn" type="button" title="收起侧边栏" aria-label="收起侧边栏">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <line x1="9" y1="3" x2="9" y2="21"/>
+                        <polyline points="15 15 12 12 15 9"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="newChatBtn" class="new-chat-btn" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>开启新对话</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section-label">
+                <span>历史对话</span>
+                <button id="clearAllBtn" class="text-link-btn" type="button" hidden>清空</button>
+            </div>
+
+            <nav id="historyList" class="history-list" aria-label="历史对话列表">
+                <!-- 由 JS 动态渲染 -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="zero-cost-card">
+                    <span class="zero-cost-dot"></span>
+                    <span id="savingsSummary">已累计白嫖 0 次 · 花费 0 元</span>
+                </div>
+                <a href="../../index.html" class="back-home-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>返回喵喵游戏中心</span>
+                </a>
+                <p class="local-note">纯本地静态运行 · 零接口请求</p>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="main-area">
+            <!-- 顶部栏 -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggleBtn" class="icon-btn" type="button" title="打开/收起侧边栏" aria-label="打开或收起侧边栏">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="7" x2="20" y2="7"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="17" x2="20" y2="17"/>
+                        </svg>
+                    </button>
+                    <a href="../../index.html" class="icon-btn home-shortcut-btn" title="返回喵喵游戏中心" aria-label="返回喵喵游戏中心">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5L12 3l9 7.5"/>
+                            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+                        </svg>
+                    </a>
+                    <h1 id="chatTitle" class="chat-title">新对话</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="free-badge">
+                        <span class="free-dot"></span>
+                        <span>完全免费</span>
+                    </span>
+                </div>
+            </header>
+
+            <!-- 内容工作区（欢迎页 / 对话流 + 输入区） -->
+            <div id="workspace" class="workspace is-empty">
+                <!-- 欢迎界面 -->
+                <section id="welcomeSection" class="welcome-section" aria-label="欢迎界面">
+                    <div class="welcome-logo-wrap">
+                        <svg class="welcome-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="42" height="42" rx="14" fill="#4D6BFE"/>
+                            <path d="M24 11L27.8 20.2L37 24L27.8 27.8L24 37L20.2 27.8L11 24L20.2 20.2L24 11Z" fill="#FFFFFF"/>
+                            <circle cx="35" cy="13" r="2.8" fill="#C7D2FE"/>
+                            <circle cx="13" cy="35" r="2" fill="#C7D2FE"/>
+                        </svg>
+                    </div>
+                    <h2 class="welcome-title">我是 DeepThink，很高兴见到你！</h2>
+                    <p class="welcome-subtitle">我可以帮你写代码、读文件、写作各种创意内容，请把你的任务交给我吧~</p>
+                    <div class="welcome-pill">
+                        <span aria-hidden="true">🔥</span>
+                        <span>完全免费 · 不限次数 · 无需付费</span>
+                    </div>
+                    <p class="welcome-caption">支持长文本、文件上传与联网搜索</p>
+                </section>
+
+                <!-- 聊天消息流 -->
+                <div id="chatScrollArea" class="chat-scroll-area" hidden>
+                    <div id="messagesList" class="messages-list">
+                        <!-- 消息动态渲染 -->
+                    </div>
+                </div>
+
+                <!-- 底部输入区 -->
+                <div class="composer-wrap">
+                    <div class="composer-card">
+                        <textarea
+                            id="promptInput"
+                            class="composer-input"
+                            rows="1"
+                            placeholder="给 DeepThink 发送消息"
+                            aria-label="给 DeepThink 发送消息"
+                        ></textarea>
+                        <div class="composer-toolbar">
+                            <div class="composer-toggles">
+                                <button id="deepThinkToggle" class="mode-pill is-active" type="button" aria-pressed="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="2"/>
+                                        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(30 12 12)"/>
+                                        <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-30 12 12)"/>
+                                    </svg>
+                                    <span>深度思考</span>
+                                </button>
+                                <button id="webSearchToggle" class="mode-pill" type="button" aria-pressed="false">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <line x1="3" y1="12" x2="21" y2="12"/>
+                                        <path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/>
+                                    </svg>
+                                    <span>智能搜索</span>
+                                </button>
+                            </div>
+                            <button id="sendBtn" class="send-btn" type="button" disabled aria-label="发送消息">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="19" x2="12" y2="5"/>
+                                    <polyline points="6 11 12 5 18 11"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="disclaimer-text">内容由 AI 生成，请仔细甄别</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 弹窗 1：需要先完成一个任务 -->
+    <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" hidden>
+        <div class="modal-card">
+            <div class="modal-header-row">
+                <span class="modal-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                </span>
+                <h3 id="confirmModalTitle" class="modal-title">需要先完成一个任务</h3>
+            </div>
+            <p class="modal-desc">
+                为保障服务稳定与资源合理分配，首次回答前需要完成一次简单验证。<br>
+                验证通过后即可查看本次回答，不影响后续使用。
+            </p>
+            <div class="modal-actions-end">
+                <button id="rejectTaskBtn" class="btn-secondary" type="button">否</button>
+                <button id="acceptTaskBtn" class="btn-primary" type="button">是</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 2：请回答下面的问题 -->
+    <div id="taskModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" hidden>
+        <div class="modal-card">
+            <div class="modal-header-row">
+                <span class="task-badge">任务 1/1</span>
+                <h3 id="taskModalTitle" class="modal-title">请回答下面的问题</h3>
+            </div>
+            <p class="modal-desc">这个问题只有你会答，所以请你先答一遍，答完我们就免费告诉你答案。</p>
+            <div id="taskQuestionBox" class="task-question-box"></div>
+            <textarea
+                id="taskAnswerInput"
+                class="task-answer-input"
+                rows="4"
+                placeholder="在这里输入你的答案…"
+                aria-label="在这里输入你的答案"
+            ></textarea>
+            <div id="taskSourcesWrap" class="task-sources-wrap" hidden>
+                <label for="taskSourcesInput" class="task-sources-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/>
+                    </svg>
+                    <span>参考依据 / 来源（已开启智能搜索）</span>
+                </label>
+                <textarea
+                    id="taskSourcesInput"
+                    class="task-sources-input"
+                    rows="3"
+                    placeholder="请粘贴依据、资料摘要或参考链接（每行一条）"
+                    aria-label="请粘贴参考依据或来源"
+                ></textarea>
+            </div>
+            <p id="taskValidationMsg" class="task-validation-msg" hidden>请先填写你的答案再提交哦~</p>
+            <button id="submitTaskBtn" class="btn-primary btn-block" type="button">提交答案</button>
+        </div>
+    </div>
+
+    <!-- 弹窗 3：恭喜你，任务完成！ -->
+    <div id="rewardModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rewardModalTitle" hidden>
+        <div class="modal-card">
+            <div class="reward-icon-wrap" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4D6BFE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="8" width="18" height="4" rx="1"/>
+                    <path d="M12 8v13"/>
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+                </svg>
+            </div>
+            <h3 id="rewardModalTitle" class="modal-title reward-title">恭喜你，任务完成！</h3>
+            <p class="modal-desc">
+                你已获得 <strong>1 次免费使用额度</strong>，本次回答已免费解锁。
+            </p>
+            <div class="reward-box">
+                <span class="reward-plus">+1</span>
+                <div class="reward-box-info">
+                    <div class="reward-box-title">免费额度已到账</div>
+                    <div class="reward-box-sub">仅限本次使用</div>
+                </div>
+            </div>
+            <p class="reward-hint">温馨提示：下次提问仍需完成任务——这就是完全免费的代价。</p>
+            <button id="viewAnswerBtn" class="btn-primary btn-block" type="button">查看我的回答</button>
+        </div>
+    </div>
+
+    <!-- 轻提示 Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
